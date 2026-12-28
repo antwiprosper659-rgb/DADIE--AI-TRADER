@@ -1,18 +1,29 @@
 import os
 import requests
 
-API_KEY = os.environ.get("OTCHARTS_API_KEY")
+API_KEY = os.getenv("OTCHARTS_API_KEY")
 
-PAIR = "GBPUSD_otc"
+url = "https://otcharts.com/v1/candles"
 
-def connect_otcharts():
-    if not API_KEY:
-        print("ERROR: OTCharts API key not found.")
-        return
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
 
-    print("DADIE AI TRADER")
-    print("Connecting to OTCharts...")
-    print("Pair:", PAIR)
+params = {
+    "venue": "otc",
+    "symbol": "GBPUSD_otc",
+    "timeframe": 300,
+    "limit": 5
+}
 
-if __name__ == "__main__":
-    connect_otcharts()
+if not API_KEY:
+    print("API KEY NOT FOUND")
+else:
+    response = requests.get(
+        url,
+        headers=headers,
+        params=params,
+        timeout=30
+    )
+    print("Status:", response.status_code)
+    print(response.text)
